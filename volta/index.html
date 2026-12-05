@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Volta do "Entrar com Instagram": a Meta só devolve o login para um endereço https. Publicada (GitHub Pages),
+     esta página manda o login para o Geass Studio do próprio PC (127.0.0.1), na porta que vem no começo do "state".
+     Não guarda nem envia nada para outro lugar. Endereço dela vai em redes-do-app.json → instagram.volta. -->
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Geass Studio</title>
+<p style="font:18px sans-serif;margin:3em" id="msg">Voltando para o Geass Studio…</p>
+<script>
+  const q = new URLSearchParams(location.search), porta = (q.get("state") || "").split(".")[0];
+  if (/^\d{2,5}$/.test(porta)) location.replace(`http://127.0.0.1:${porta}/geass/instagram/volta${location.search}`);
+  else document.getElementById("msg").textContent = "Esse login não veio do Geass Studio. Abra o app e clique em Entrar de novo.";
+</script>
+</html>
